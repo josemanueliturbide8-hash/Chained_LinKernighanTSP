@@ -1,0 +1,2 @@
+Tour encadenado final: [8, 6, 1, 2, 10, 7, 3, 5, 4, 9]
+Costo total: 179.0
