@@ -50,24 +50,6 @@ El script ejecuta N_RUNS independientes (por defecto 5) y guarda un resumen en `
 - `results/chained_tour_grafica.png` — plot del tour final (si la librería de gráficos funciona en tu entorno).
 - `results/experiment_summary_<scenario>.txt` — (cuando se ejecutan N_RUNS) resumen con coste medio y tiempo medio por ejecución.
 
-## Parámetros útiles
-- `chains`: número de cadenas que ejecuta el encadenamiento (actualmente fijo dentro del script, puedes modificar `src/ejecutable.jl` o pasar como argumento si lo amplías).
-- `perturb_strength`: fracción de nodos perturbados en la perturbación aleatoria (valor entre 0 y 1). Está pasado por defecto en el script a 0.3.
-- `N_RUNS`: número de ejecuciones independientes; por defecto 5 en `src/ejecutable.jl`.
-
-Si quieres reproducibilidad exacta, añade `Random.seed!(<semilla>)` al principio de `src/ejecutable.jl` o dentro del bucle por ejecución (por ejemplo usar la semilla `seed + run` para variación controlada).
-
-## Interpretación rápida de resultados (sugerencia de informe)
-- Ejecuta al menos 5 repeticiones en el escenario `random` (20 ciudades) y recoge:
-  - `Costo total promedio` de la mejor ruta (media de `best_costs`).
-  - `Tiempo de cómputo promedio` (media de tiempos medidos por ejecución).
-
-- Observaciones típicas: el coste suele reducirse rápidamente en las primeras cadenas y luego estabilizarse (óptimo local). Baja dispersión entre ejecuciones indica estabilidad frente a perturbaciones.
-
-## Posibles mejoras
-- Exponer parámetros por línea de comandos (chains, perturb_strength, N_RUNS).
-- Guardar curvas de convergencia por ejecución para estudiar varianza.
-- Añadir tests unitarios y un `Project.toml` con dependencias pinneadas.
 
 ## Contacto
 Para cualquier duda sobre el uso o si quieres que automatice más opciones de experimentación, dímelo y lo preparo.
