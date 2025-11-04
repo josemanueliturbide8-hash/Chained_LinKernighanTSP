@@ -35,9 +35,14 @@ function chained_lin_kernighan(dist::Matrix{Float64};
 
         push!(costos, mejor_costo)
 
-        # Perturbar tour actual
-    tour_actual = perturb_tour(mejor_tour, perturb_strength)
-    costo_actual = LinKernighanFull.costo_tour(dist, tour_actual)
+        #Condicion de perturbación
+        if use_double_bridge
+            tour_actual = double_bridge_kick(mejor_tour)
+        else
+            tour_actual = perturb_tour(mejor_tour, perturb_strength)
+        end
+        
+            costo_actual = LinKernighanFull.costo_tour(dist, tour_actual)
     end
 
     verbose && println("\nCosto final encadenado: ", mejor_costo)
